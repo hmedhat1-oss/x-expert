@@ -5900,16 +5900,24 @@ body {
   .ph-nav-row {
     flex-direction: row;
     align-items: center;
-    gap: 4px;
-    padding: 6px 32px;
+    gap: 0;
+    padding: 6px 16px;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ph-nav-row::-webkit-scrollbar {
+    display: none;
   }
   .ph-nav-i {
     border: 0;
-    padding: 10px 14px;
-    font-size: 14px;
+    padding: 10px 7px;
+    font-size: 13.5px;
   }
   .ph-nav-pill {
-    margin: 0 12px;
+    margin: 0;
+    padding: 8px 11px;
+    white-space: nowrap;
   }
   .ph-hero {
     padding: 64px 0 80px;
