@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hmedhat1-oss.github.io/x-expert/sitemap.xml
