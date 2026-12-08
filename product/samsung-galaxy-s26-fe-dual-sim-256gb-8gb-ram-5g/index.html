@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>X.Expert</title>
+<script>
+(function () {
+  var base = "/x-expert";
+  function route(p) { p = p || '/'; return p.indexOf(base) === 0 ? (p.slice(base.length) || '/') : p; }
+  window.instinctFile = {
+    initialRoute: route(location.pathname) + location.search + location.hash,
+    route: function (to) { try { history.pushState({}, '', base + to); } catch (e) {} },
+    asset: function (a) { return a; }
+  };
+  window.addEventListener('popstate', function () {
+    window.dispatchEvent(new CustomEvent('instinct-route', { detail: route(location.pathname) + location.search + location.hash }));
+  });
+})();
+</script>
+<link rel="stylesheet" href="/x-expert/main.css">
+</head>
+<body>
+<div id="root"></div>
+<script src="/x-expert/main.js"></script>
+</body>
+</html>

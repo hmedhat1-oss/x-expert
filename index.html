@@ -1,27 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>X.Expert | Own Your Style</title>
-<style>
-:root{--paper:#F3F1EC;--stone:#DAD6CD;--grey:#6B7076;--graphite:#30302E;--indigo:#2F3FA8}
-*{box-sizing:border-box;margin:0}
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--paper);color:var(--graphite);font-family:"Segoe UI",Tahoma,Arial,sans-serif;text-align:center;padding:24px}
-.card{max-width:560px;width:100%;background:#fff;border:1px solid var(--stone);border-radius:24px;padding:56px 32px;box-shadow:0 20px 50px rgba(48,48,46,.08)}
-.logo{font-family:Georgia,serif;font-size:56px;font-weight:700;letter-spacing:1px;direction:ltr}
-.logo span{color:var(--indigo)}
-.tag{color:var(--grey);font-size:14px;letter-spacing:3px;margin-top:6px;direction:ltr}
-p{margin-top:28px;font-size:19px;line-height:1.9}
-.badge{display:inline-block;margin-top:32px;padding:10px 22px;border-radius:999px;background:var(--indigo);color:#fff;font-size:16px}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>X.Expert</title>
+<script>
+(function () {
+  var base = "/x-expert";
+  function route(p) { p = p || '/'; return p.indexOf(base) === 0 ? (p.slice(base.length) || '/') : p; }
+  window.instinctFile = {
+    initialRoute: route(location.pathname) + location.search + location.hash,
+    route: function (to) { try { history.pushState({}, '', base + to); } catch (e) {} },
+    asset: function (a) { return a; }
+  };
+  window.addEventListener('popstate', function () {
+    window.dispatchEvent(new CustomEvent('instinct-route', { detail: route(location.pathname) + location.search + location.hash }));
+  });
+})();
+</script>
+<link rel="stylesheet" href="/x-expert/main.css">
 </head>
 <body>
-<main class="card">
-<div class="logo">X<span>.</span>Expert</div>
-<div class="tag">OWN YOUR STYLE</div>
-<p>أحدث الموبايلات والإكسسوارات بأفضل الأسعار، في مكان واحد.</p>
-<div class="badge">الموقع تحت الإنشاء</div>
-</main>
+<div id="root"></div>
+<script src="/x-expert/main.js"></script>
 </body>
 </html>
