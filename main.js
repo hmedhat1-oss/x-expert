@@ -7274,6 +7274,62 @@
     }
   });
 
+  // src/asset-base.ts
+  var base = (() => {
+    try {
+      const scripts = Array.from(document.querySelectorAll("script[src]"));
+      const own = scripts.find((el2) => /(^|\/)main[.\-][^/]*\.js(\?|$)/.test(el2.src));
+      const url = own ? own.src : document.baseURI;
+      return new URL(".", url).pathname;
+    } catch {
+      return "/";
+    }
+  })();
+  var ABS = /(^|\()(["']?)\.?\/?assets\//;
+  function assetUrl(value) {
+    if (typeof value !== "string" || !ABS.test(value)) return value;
+    return value.replace(/(["']?)\.?\/?assets\//g, (_m, q2) => `${q2}${base}assets/`);
+  }
+  function fixElement(el2) {
+    for (const attr of ["src", "poster", "data-src"]) {
+      const v = el2.getAttribute(attr);
+      if (v && ABS.test(v)) {
+        const next = assetUrl(v);
+        if (next !== v) el2.setAttribute(attr, next);
+      }
+    }
+    const style = el2.getAttribute("style");
+    if (style && ABS.test(style)) {
+      const next = assetUrl(style);
+      if (next !== style) el2.setAttribute("style", next);
+    }
+  }
+  function sweep(root) {
+    if (root instanceof Element) fixElement(root);
+    root.querySelectorAll?.("[src],[poster],[style],[data-src]").forEach((el2) => fixElement(el2));
+  }
+  if (typeof window !== "undefined") {
+    const start = () => {
+      sweep(document);
+      const obs = new MutationObserver((records) => {
+        for (const r of records) {
+          if (r.type === "attributes" && r.target instanceof Element) fixElement(r.target);
+          else r.addedNodes.forEach((n) => {
+            if (n instanceof Element) sweep(n);
+          });
+        }
+      });
+      obs.observe(document.documentElement, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["src", "poster", "style", "data-src"]
+      });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
+  }
+
   // src/main.tsx
   var import_client = __toESM(require_client());
 
@@ -17484,17 +17540,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
     };
   };
-  var _merge = function _merge2(base, toMerge) {
+  var _merge = function _merge2(base2, toMerge) {
     for (var p in toMerge) {
-      base[p] = toMerge[p];
+      base2[p] = toMerge[p];
     }
-    return base;
+    return base2;
   };
-  var _mergeDeep = function _mergeDeep2(base, toMerge) {
+  var _mergeDeep = function _mergeDeep2(base2, toMerge) {
     for (var p in toMerge) {
-      p !== "__proto__" && p !== "constructor" && p !== "prototype" && (base[p] = _isObject(toMerge[p]) ? _mergeDeep2(base[p] || (base[p] = {}), toMerge[p]) : toMerge[p]);
+      p !== "__proto__" && p !== "constructor" && p !== "prototype" && (base2[p] = _isObject(toMerge[p]) ? _mergeDeep2(base2[p] || (base2[p] = {}), toMerge[p]) : toMerge[p]);
     }
-    return base;
+    return base2;
   };
   var _copyExcluding = function _copyExcluding2(obj, excluding) {
     var copy = {}, p;
@@ -17836,7 +17892,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     var vars = _isObject(v) ? v : {
       each: v
-    }, ease = _parseEase(vars.ease), from = vars.from || 0, base = parseFloat(vars.base) || 0, cache = {}, isDecimal = from > 0 && from < 1, ratios = isNaN(from) || isDecimal, axis = vars.axis, ratioX = from, ratioY = from;
+    }, ease = _parseEase(vars.ease), from = vars.from || 0, base2 = parseFloat(vars.base) || 0, cache = {}, isDecimal = from > 0 && from < 1, ratios = isNaN(from) || isDecimal, axis = vars.axis, ratioX = from, ratioY = from;
     if (_isString(from)) {
       ratioX = ratioY = {
         center: 0.5,
@@ -17873,7 +17929,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         distances.max = max - min;
         distances.min = min;
         distances.v = l2 = (parseFloat(vars.amount) || parseFloat(vars.each) * (wrapAt > l2 ? l2 - 1 : !axis ? Math.max(wrapAt, l2 / wrapAt) : axis === "y" ? l2 / wrapAt : wrapAt) || 0) * (from === "edges" ? -1 : 1);
-        distances.b = l2 < 0 ? base - l2 : base;
+        distances.b = l2 < 0 ? base2 - l2 : base2;
         distances.u = getUnit(vars.amount || vars.each) || 0;
         ease = ease && l2 < 0 ? _invertEase(ease) : ease;
       }
@@ -26186,14 +26242,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setRange(0);
       setLim(24);
     }, [catId]);
-    const base = products.filter((p) => !catId || p.cat === catId);
-    const RANGES = (0, import_react33.useMemo)(() => bandsFor(base), [catId]);
+    const base2 = products.filter((p) => !catId || p.cat === catId);
+    const RANGES = (0, import_react33.useMemo)(() => bandsFor(base2), [catId]);
     const brands = (0, import_react33.useMemo)(() => {
       const m = /* @__PURE__ */ new Map();
-      base.forEach((p) => m.set(brandOf(p), (m.get(brandOf(p)) || 0) + 1));
+      base2.forEach((p) => m.set(brandOf(p), (m.get(brandOf(p)) || 0) + 1));
       return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map((e2) => e2[0]);
     }, [catId]);
-    let items = base.filter((p) => (brand === "all" || brandOf(p) === brand) && RANGES[range][1](num(p)) && (!q2.trim() || p.name.includes(q2.trim())));
+    let items = base2.filter((p) => (brand === "all" || brandOf(p) === brand) && RANGES[range][1](num(p)) && (!q2.trim() || p.name.includes(q2.trim())));
     if (sort === "lo") items = [...items].sort((a, b) => num(a) - num(b));
     if (sort === "hi") items = [...items].sort((a, b) => num(b) - num(a));
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "ph-page", children: [
@@ -26212,7 +26268,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h1", { children: cat ? cat.ar : "\u0643\u0644 \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A" }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { children: [
-          base.length,
+          base2.length,
           " \u0645\u0646\u062A\u062C"
         ] })
       ] }) }),
@@ -26260,9 +26316,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const det = DETAILS[product.id];
     const extraRows = det && det.rows.length ? det.rows : rows;
     const title = titleOf(product.name);
-    const base = short(product.name);
-    const variants = products.filter((p) => p.cat === product.cat && short(p.name) === base);
-    const related = products.filter((p) => p.cat === product.cat && short(p.name) !== base).slice(0, 10);
+    const base2 = short(product.name);
+    const variants = products.filter((p) => p.cat === product.cat && short(p.name) === base2);
+    const related = products.filter((p) => p.cat === product.cat && short(p.name) !== base2).slice(0, 10);
     const desc = spec && spec.desc ? spec.desc.replace(/\s*كل المواصفات مأخوذة[^.]*\.?/, "").trim() : "";
     const [on3d, setOn3d] = (0, import_react33.useState)(true);
     const has3d = !!P3D[product.id];
