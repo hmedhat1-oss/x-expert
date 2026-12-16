@@ -7278,7 +7278,7 @@
   var base = (() => {
     try {
       const scripts = Array.from(document.querySelectorAll("script[src]"));
-      const own = scripts.find((el2) => /(^|\/)main[.\-][^/]*\.js(\?|$)/.test(el2.src));
+      const own = scripts.find((el2) => /(^|\/)main[^/]*\.js(\?|$)/.test(el2.src));
       const url = own ? own.src : document.baseURI;
       return new URL(".", url).pathname;
     } catch {
