@@ -7286,6 +7286,7 @@
     }
   })();
   var ABS = /(^|\()(["']?)\.?\/?assets\//;
+  var siteBase = base;
   function sitePath(p) {
     if (typeof p !== "string") return p;
     if (!p.startsWith("/") || p.startsWith("//")) return p;
