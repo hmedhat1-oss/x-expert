@@ -25398,27 +25398,93 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var import_jsx_runtime29 = __toESM(require_jsx_runtime());
   var priceNum = (p) => Number(String(p).replace(/[^\d]/g, "")) || 0;
   var fmt = (n) => n.toLocaleString("en-US");
+  var AR2EN = [
+    [/آيفون|ايفون/g, "iphone"],
+    [/آيباد|ايباد/g, "ipad"],
+    [/جالاكسي|جالكسي/g, "galaxy"],
+    [/برو/g, "pro"],
+    [/ماكس/g, "max"],
+    [/ألترا|الترا/g, "ultra"],
+    [/بلس/g, "plus"],
+    [/آير|اير/g, "air"],
+    [/فولد/g, "fold"],
+    [/فلتر/g, "flip"],
+    [/مع فيس تايم/g, " "],
+    [/شريحتان|شريحتين/g, " "],
+    [/جيجابايت/g, "gb"],
+    [/تيرابايت/g, "tb"],
+    [/بوصة/g, "inch"]
+  ];
+  var FAMILIES = ["iphone", "ipad", "galaxy", "redmi", "huawei", "xiaomi", "oppo", "vivo", "realme", "honor", "pixel", "nokia"];
+  var QUALIFIERS = ["pro", "max", "ultra", "plus", "air", "fold", "flip", "fe", "mini", "lite"];
+  function canon(name) {
+    let s = String(name || "");
+    s = s.replace(/[\u0640]/g, "").replace(/[أإآ]/g, "\u0627").replace(/ى/g, "\u064A").replace(/ة/g, "\u0647");
+    s = s.replace(/[\u064B-\u0652]/g, "").toLowerCase();
+    for (const [re3, rep] of AR2EN) s = s.replace(re3, rep);
+    return s.replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function sigOf(name) {
+    const c = canon(name);
+    const family = FAMILIES.find((f2) => c.split(" ").includes(f2));
+    if (!family) return null;
+    const words = c.split(" ");
+    const fi = words.indexOf(family);
+    const number = words.slice(fi + 1).find((w2) => /^\d{1,3}$/.test(w2)) || "";
+    const qual = words.filter((w2) => QUALIFIERS.includes(w2)).sort();
+    return { family, number, qual };
+  }
+  var sameModel = (a, b) => a.family === b.family && a.number === b.number && a.qual.join("|") === b.qual.join("|");
+  var wattsOf = (name) => {
+    const m = String(name).match(/(\d{2,3})\s*(وات|w\b)/i);
+    return m ? Number(m[1]) : 0;
+  };
+  var COLOR = /(أسود|اسود|أبيض|ابيض|ذهبي|فضي|رمادي|أزرق|ازرق|أخضر|اخضر|بنفسجي|وردي|بيج|برونزي|تيتانيوم)/;
+  var colorOf = (name) => (String(name).match(COLOR) || [""])[0];
+  function capacityOf(name) {
+    const m = String(name).match(/(\d+)\s*(تيرابايت|جيجابايت|TB|GB)/i);
+    return m ? m[0] : "";
+  }
   function slotsFor(phone) {
     const acc = products.filter((p) => p.cat === "accessories");
-    const has = (re3) => (p) => re3.test(p.name);
-    const nums = titleOf(phone.name).match(/\d{2,}/g) || [];
-    const modelHit = (p) => nums.some((n) => p.name.includes(n)) ? 0 : 1;
-    const brandHit = (p) => p.brand === phone.brand ? 0 : 1;
-    const order = (a, b) => modelHit(a) - modelHit(b) || brandHit(a) - brandHit(b) || priceNum(a.price) - priceNum(b.price);
-    const mains = acc.filter(has(/شاحن|باور بانك|محول/)).filter((p) => !/كابل|كيبل|سيارة|شاشة/.test(p.name)).sort(order);
-    const cables = acc.filter(has(/كابل|كيبل/)).sort(order);
+    const phoneSig = sigOf(phone.name);
+    const priceOrder = (a, b) => priceNum(a.price) - priceNum(b.price);
+    const compatible = (p, opts = {}) => {
+      const sig = sigOf(p.name);
+      if (sig) {
+        if (!phoneSig) return false;
+        if (!sameModel(sig, phoneSig)) return false;
+      }
+      if (opts.minWatts) {
+        const w2 = wattsOf(p.name);
+        if (w2 && w2 < opts.minWatts) return false;
+      }
+      return true;
+    };
+    const pick = (re3, exclude, opts = {}) => acc.filter((p) => re3.test(p.name)).filter((p) => !exclude || !exclude.test(p.name)).filter((p) => compatible(p, opts)).sort(priceOrder).slice(0, 3);
+    const lightningPhone = /لايتنينج|lightning/i.test(phone.name) || /iphone\s*(1[0-4])\b/i.test(canon(phone.name));
+    const portOk = (p) => lightningPhone ? true : !/ليتينينج|lightning/i.test(p.name);
+    const mains = pick(/شاحن|محول|باور بانك/, /سيارة|شاشة|كابل|كيبل/, { minWatts: 20 }).filter(portOk);
+    const cables = pick(/كابل|كيبل/, /سيارة|شاشة|ليتينينج/, { minWatts: 20 });
     const chargers = [...mains, ...cables].slice(0, 3);
-    const guards = acc.filter(has(/واقي شاشة|جراب|كفر|كيس|حافظة/)).filter((p) => !/لوحة مفاتيح|كيبورد|ماوس/.test(p.name)).sort(order).slice(0, 3);
-    const audio = products.filter((p) => p.cat === "audio").sort((a, b) => brandHit(a) - brandHit(b) || priceNum(a.price) - priceNum(b.price)).slice(0, 3);
+    const guards = pick(/واقي شاشة|جراب|كفر|كيس|حافظة/, /لوحة مفاتيح|كيبورد|ماوس/);
+    const audio = products.filter((p) => p.cat === "audio").filter((p) => /لاسلكي|لاسلكية|بلوتوث|wireless|bluetooth|tws|بودز|buds|airpods/i.test(p.name)).filter((p) => !/سلكي|سلكية|3\.5|aux/i.test(p.name)).sort(priceOrder).slice(0, 3);
     return [
-      { key: "charger", label: "\u0634\u0627\u062D\u0646", hint: "\u0634\u0627\u062D\u0646 \u0623\u0648 \u0628\u0627\u0648\u0631 \u0628\u0627\u0646\u0643", options: chargers },
-      { key: "guard", label: "\u062D\u0645\u0627\u064A\u0629", hint: "\u062C\u0631\u0627\u0628 \u0623\u0648 \u0648\u0627\u0642\u064A \u0634\u0627\u0634\u0629", options: guards },
+      { key: "charger", label: "\u0634\u0627\u062D\u0646", hint: "\u0634\u0627\u062D\u0646 \u0623\u0648 \u0643\u0627\u0628\u0644 \u0645\u062A\u0648\u0627\u0641\u0642", options: chargers },
+      { key: "guard", label: "\u062D\u0645\u0627\u064A\u0629", hint: "\u062C\u0631\u0627\u0628 \u0623\u0648 \u0648\u0627\u0642\u064A \u0634\u0627\u0634\u0629 \u0644\u0644\u0645\u0648\u062F\u064A\u0644 \u062F\u0647", options: guards },
       { key: "audio", label: "\u0633\u0645\u0627\u0639\u0629", hint: "\u0633\u0645\u0627\u0639\u0629 \u0644\u0627\u0633\u0644\u0643\u064A\u0629", options: audio }
     ];
   }
   function waLink(phone, picks, total) {
-    const lines = ["\u0623\u0646\u0627 \u0639\u0627\u064A\u0632 \u0627\u0644\u0633\u064A\u062A \u062F\u0647 \u0645\u0646 X.Expert:", "\u2022 " + titleOf(phone.name) + " \u2014 " + phone.price + " \u062C.\u0645"];
-    picks.forEach((x2) => lines.push("\u2022 " + x2.label + ": " + short(x2.p.name) + " \u2014 " + x2.p.price + " \u062C.\u0645"));
+    const cap = capacityOf(phone.name);
+    const col = colorOf(phone.name);
+    const lines = ["\u0623\u0646\u0627 \u0639\u0627\u064A\u0632 \u0627\u0644\u0633\u064A\u062A \u062F\u0647 \u0645\u0646 X.Expert:"];
+    lines.push("\u2022 \u0627\u0644\u062C\u0647\u0627\u0632: " + titleOf(phone.name) + (cap ? " \u2014 " + cap : "") + (col ? " \u2014 " + col : "") + " \u2014 " + phone.price + " \u062C.\u0645");
+    picks.forEach((x2) => {
+      const c = capacityOf(x2.p.name);
+      const k3 = colorOf(x2.p.name);
+      lines.push("\u2022 " + x2.label + ": " + titleOf(x2.p.name) + (c ? " \u2014 " + c : "") + (k3 ? " \u2014 " + k3 : "") + " \u2014 " + x2.p.price + " \u062C.\u0645");
+    });
     if (picks.length) lines.push("\u0627\u0644\u0625\u062C\u0645\u0627\u0644\u064A: " + fmt(total) + " \u062C.\u0645");
     return WA + "?text=" + encodeURIComponent(lines.join("\n"));
   }
@@ -25479,7 +25545,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             },
             o.id
           );
-        })
+        }),
+        s.options.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("a", { className: "ph-bun-ask", href: WA + "?text=" + encodeURIComponent("\u0639\u0627\u064A\u0632 \u0623\u0639\u0631\u0641 \u0627\u0644\u0645\u0644\u062D\u0642 \u0627\u0644\u0645\u0646\u0627\u0633\u0628 \u0644\u0640 " + titleOf(product.name)), target: "_blank", rel: "noreferrer", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("b", { children: "\u0627\u0633\u0623\u0644\u0646\u0627" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("small", { children: "\u0645\u0641\u064A\u0634 \u0645\u0644\u062D\u0642 \u0645\u062A\u0648\u0627\u0641\u0642 \u0645\u0636\u0645\u0648\u0646 \u0644\u0644\u0645\u0648\u062F\u064A\u0644 \u062F\u0647 \u0641\u064A \u0627\u0644\u0643\u062A\u0627\u0644\u0648\u062C \u2014 \u0627\u0628\u0639\u062A\u0644\u0646\u0627 \u0648\u0646\u062C\u064A\u0628\u0647\u0648\u0644\u0643." })
+        ] })
       ] }, s.key)) }),
       /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "ph-bun-foot", children: [
         /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "ph-bun-sum", children: [
@@ -26695,7 +26765,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function applyHead() {
     const base2 = siteBase.replace(/\/$/, "");
     const raw = String(window?.instinctFile?.initialRoute || location.pathname || "/");
-    const route = raw.split("?")[0].split("#")[0].replace(base2, "") || "/";
+    const route = (raw.split("?")[0].split("#")[0].replace(base2, "") || "/").replace(/\/+$/, "") || "/";
     const find = (pred) => products.find(pred);
     let title = "X.Expert \u2014 \u0645\u0648\u0628\u0627\u064A\u0644\u0627\u062A \u0648\u0623\u062C\u0647\u0632\u0629 \u0648\u0625\u0643\u0633\u0633\u0648\u0627\u0631\u0627\u062A";
     let desc = "X.Expert \u2014 \u0645\u0648\u0628\u0627\u064A\u0644\u0627\u062A \u0648\u062A\u0627\u0628\u0644\u062A \u0648\u0644\u0627\u0628\u062A\u0648\u0628\u0627\u062A \u0648\u0633\u0645\u0627\u0639\u0627\u062A \u0648\u0633\u0627\u0639\u0627\u062A \u0648\u0625\u0643\u0633\u0633\u0648\u0627\u0631\u0627\u062A \u0623\u0635\u0644\u064A\u0629\u060C \u0648\u0627\u0644\u0637\u0644\u0628 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628.";
