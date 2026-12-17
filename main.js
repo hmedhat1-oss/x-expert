@@ -26777,7 +26777,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const find = (pred) => products.find(pred);
     let title = "X.Expert \u2014 \u0645\u0648\u0628\u0627\u064A\u0644\u0627\u062A \u0648\u0623\u062C\u0647\u0632\u0629 \u0648\u0625\u0643\u0633\u0633\u0648\u0627\u0631\u0627\u062A";
     let desc = "X.Expert \u2014 \u0645\u0648\u0628\u0627\u064A\u0644\u0627\u062A \u0648\u062A\u0627\u0628\u0644\u062A \u0648\u0644\u0627\u0628\u062A\u0648\u0628\u0627\u062A \u0648\u0633\u0645\u0627\u0639\u0627\u062A \u0648\u0633\u0627\u0639\u0627\u062A \u0648\u0625\u0643\u0633\u0633\u0648\u0627\u0631\u0627\u062A \u0623\u0635\u0644\u064A\u0629\u060C \u0648\u0627\u0644\u0637\u0644\u0628 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628.";
-    let image = xpert_logo_default;
+    let image = "assets/brand/social-1024.png";
     const prod = route.startsWith("/product/") ? find((p) => p.id === route.slice(9).replace(/\/$/, "")) : void 0;
     const catId = route.startsWith("/category/") ? route.slice(10).replace(/\/$/, "") : "";
     if (prod) {
@@ -26818,7 +26818,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       link.rel = "icon";
       document.head.appendChild(link);
     }
-    link.href = abs(xpert_logo_default);
+    link.href = abs("assets/brand/favicon-64.png");
   }
   function App() {
     (0, import_react34.useEffect)(() => {
