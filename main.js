@@ -26515,6 +26515,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(TruckIcon, { size: 16 }),
                 "\u0627\u0644\u062A\u0648\u0635\u064A\u0644 \u0663 \u0623\u064A\u0627\u0645 \u0639\u0645\u0644"
               ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "ph-bb-free", children: "\u0627\u0644\u0634\u062D\u0646 \u0645\u062C\u0627\u0646\u064A \u0639\u0644\u0649 \u0623\u064A \u0623\u0648\u0631\u062F\u0631 \u0641\u0648\u0642 \u0662\u0660 \u0623\u0644\u0641 \u062C\u0646\u064A\u0647 \u0623\u0648 \u0645\u0646 \u0663 \u0642\u0637\u0639. \u0644\u0648 \u0623\u0648\u0631\u062F\u0631\u0643 \u0623\u0642\u0644 \u0645\u0646 \u0643\u062F\u0647\u060C \u0628\u0646\u0623\u0643\u062F\u0644\u0643 \u0642\u064A\u0645\u0629 \u0627\u0644\u0634\u062D\u0646 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0642\u0628\u0644 \u0627\u0644\u0637\u0644\u0628." }),
               det && det.warranty && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { className: "ph-bb-ship ph-bb-war", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ShieldIcon, { size: 16 }),
                 det.warranty
