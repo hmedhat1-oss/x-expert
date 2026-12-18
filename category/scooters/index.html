@@ -19,7 +19,7 @@
   function route(p) { p = p || '/'; return p.indexOf(base) === 0 ? (p.slice(base.length) || '/') : p; }
   window.instinctFile = {
     initialRoute: route(location.pathname) + location.search + location.hash,
-    route: function (to) { try { history.pushState({}, '', base + to); } catch (e) {} },
+    route: function (to) { try { var t = (typeof to === 'string' && to.indexOf(base) === 0) ? to : base + to; history.pushState({}, '', t); } catch (e) {} },
     asset: function (a) { return a; }
   };
   window.addEventListener('popstate', function () {
@@ -27,10 +27,10 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="/x-expert/main.css?v=20261218b">
+<link rel="stylesheet" href="/x-expert/main.css?v=20261218c">
 </head>
 <body>
 <div id="root"></div>
-<script src="/x-expert/main.js?v=20261218b"></script>
+<script src="/x-expert/main.js?v=20261218c"></script>
 </body>
 </html>
