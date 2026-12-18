@@ -12551,6 +12551,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const navigate = useNavigate();
     (0, import_react29.useEffect)(() => {
       window.instinctFile.route(location2.pathname + location2.search + location2.hash);
+      applyHead();
     }, [location2]);
     (0, import_react29.useEffect)(() => {
       const restore = (event) => navigate(event.detail, { replace: true });
@@ -26855,7 +26856,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function applyHead() {
     const base2 = siteBase.replace(/\/$/, "");
-    const raw = String(window?.instinctFile?.initialRoute || location.pathname || "/");
+    const here = String(location.pathname || "/"); const raw = (base2 && here.indexOf(base2) === 0) ? here : String(window?.instinctFile?.initialRoute || here || "/");
     const route = (raw.split("?")[0].split("#")[0].replace(base2, "") || "/").replace(/\/+$/, "") || "/";
     const find = (pred) => products.find(pred);
     let title = "X.Expert \u2014 \u0645\u0648\u0628\u0627\u064A\u0644\u0627\u062A \u0648\u0623\u062C\u0647\u0632\u0629 \u0648\u0625\u0643\u0633\u0633\u0648\u0627\u0631\u0627\u062A";
