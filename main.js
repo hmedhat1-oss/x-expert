@@ -7288,10 +7288,9 @@
   var ABS = /(^|\()(["']?)\.?\/?assets\//;
   var siteBase = base;
   function sitePath(p) {
-    if (typeof p !== "string") return p;
-    if (!p.startsWith("/") || p.startsWith("//")) return p;
-    if (p === base || p.startsWith(base)) return p;
-    return base.replace(/\/$/, "") + p;
+    // Router paths stay unprefixed: the host shell adds the deploy base when it writes the URL,
+    // and the MemoryRouter matches unprefixed routes.
+    return p;
   }
   function assetUrl(value) {
     if (typeof value !== "string" || !ABS.test(value)) return value;
