@@ -26080,11 +26080,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Link, { to: sitePath("/about"), children: "\u0639\u0646 \u0627\u0644\u0645\u062A\u062C\u0631" }),
           /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Link, { to: sitePath("/returns"), children: "\u0627\u0644\u0627\u0633\u062A\u0631\u062C\u0627\u0639 \u0648\u0627\u0644\u0627\u0633\u062A\u0628\u062F\u0627\u0644" }),
           /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Link, { to: sitePath("/warranty"), children: "\u0627\u0644\u0636\u0645\u0627\u0646" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Link, { to: sitePath("/hours"), children: "\u0645\u0648\u0627\u0639\u064A\u062F \u0627\u0644\u0639\u0645\u0644" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Link, { to: sitePath("/credits"), children: "\u062D\u0642\u0648\u0642 \u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0644\u0645\u0648\u062F\u064A\u0644\u0627\u062A" })
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Link, { to: sitePath("/hours"), children: "\u0645\u0648\u0627\u0639\u064A\u062F \u0627\u0644\u0639\u0645\u0644" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "ph-foot-3d", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Link, { to: sitePath("/credits"), children: "\u062D\u0642\u0648\u0642 \u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0644\u0645\u0648\u062F\u064A\u0644\u0627\u062A" }) }),
+      null,
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "ph-foot-bot", children: "X.Expert \xB7 HMElectronics" })
     ] }) });
   }
@@ -26461,7 +26460,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               },
               g + i
             )) }),
-            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "ph-credit", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("a", { href: sitePath("/credits"), children: "\u062D\u0642\u0648\u0642 \u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0644\u0645\u0648\u062F\u064A\u0644\u0627\u062A" }) }),
+            null,
             variants.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h3", { className: "ph-lbl", children: "\u0627\u0644\u0646\u0633\u062E\u0629" }),
               /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "ph-vars", children: variants.map((v) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Link, { to: sitePath(`/product/${v.id}`), className: v.id === product.id ? "ph-var on" : "ph-var", children: [
