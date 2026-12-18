@@ -26945,6 +26945,104 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/main.tsx
   var import_jsx_runtime34 = __toESM(require_jsx_runtime());
   (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime34.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(App, {}) }));
+  /* ---- GSAP motion layer (approved trial: hero words, card batch, section heads) ---- */
+  (function () {
+    try {
+      var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      function reduced() { return !!(mq && mq.matches); }
+      function scrollHost() {
+        var all = document.querySelectorAll('div');
+        for (var i = 0; i < all.length; i++) {
+          var el = all[i];
+          var cs = getComputedStyle(el);
+          if (!/(auto|scroll)/.test(cs.overflowY)) continue;
+          if (el.clientHeight < 200) continue;
+          if (el.scrollHeight > el.clientHeight + 120) return el;
+        }
+        return null;
+      }
+      function splitWords(el) {
+        if (el.getAttribute('data-tm-split')) return Array.prototype.slice.call(el.querySelectorAll('.tm-w'));
+        var words = (el.textContent || '').trim().split(/\s+/);
+        el.textContent = '';
+        for (var i = 0; i < words.length; i++) {
+          var line = document.createElement('span');
+          line.className = 'tm-ln';
+          var w = document.createElement('span');
+          w.className = 'tm-w';
+          w.textContent = words[i];
+          line.appendChild(w);
+          el.appendChild(line);
+          el.appendChild(document.createTextNode(' '));
+        }
+        el.setAttribute('data-tm-split', '1');
+        return Array.prototype.slice.call(el.querySelectorAll('.tm-w'));
+      }
+      var heroWords = null;
+      function heroReveal() {
+        if (heroWords) return;
+        var h1 = document.querySelector('.ph-lhero h1, .ph-hero h1, h1');
+        if (!h1) return;
+        heroWords = splitWords(h1);
+        if (!heroWords.length) return;
+        gsap.fromTo(heroWords, { yPercent: 110, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.85, ease: 'power3.out', stagger: 0.055, delay: 0.15 });
+        setTimeout(function () {
+          for (var i = 0; i < heroWords.length; i++) {
+            var w = heroWords[i];
+            if (parseFloat(getComputedStyle(w).opacity) < 0.1) gsap.set(w, { opacity: 1, yPercent: 0 });
+          }
+        }, 2600);
+      }
+      function cardBatch(host) {
+        var sel = '.ph-card, .ph-pc, .ph-mc, .ph-cat';
+        if (!document.querySelector(sel)) return;
+        var prev = window.__tmBatch;
+        if (prev && prev.length) { for (var i = 0; i < prev.length; i++) { try { prev[i].kill(); } catch (e) {} } }
+        window.__tmBatch = ScrollTrigger2.batch(sel, {
+          scroller: host || undefined,
+          start: 'top 88%',
+          once: true,
+          interval: 0.12,
+          batchMax: 8,
+          onEnter: function (batch) {
+            gsap.fromTo(batch, { y: 26, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out', stagger: 0.06, overwrite: true });
+          }
+        });
+      }
+      function sectionHeads(host) {
+        var heads = document.querySelectorAll('.ph-sec .ph-h2, .ph-lhero h2');
+        for (var i = 0; i < heads.length; i++) {
+          var h = heads[i];
+          if (h.getAttribute('data-tm-head')) continue;
+          h.setAttribute('data-tm-head', '1');
+          gsap.fromTo(h, { y: 18, opacity: 0 }, {
+            y: 0, opacity: 1, duration: 0.6, ease: 'power2.out',
+            scrollTrigger: { scroller: host || undefined, trigger: h, start: 'top 90%', once: true }
+          });
+        }
+      }
+      function build() {
+        if (reduced()) return;
+        var host = scrollHost();
+        heroReveal();
+        cardBatch(host);
+        sectionHeads(host);
+        try { ScrollTrigger2.refresh(); } catch (e) {}
+      }
+      var st = document.createElement('style');
+      st.textContent = '.tm-ln{display:inline-block;overflow:hidden;vertical-align:top}.tm-w{display:inline-block}';
+      document.head.appendChild(st);
+      var t = 0;
+      function schedule() { clearTimeout(t); t = setTimeout(build, 260); }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule); else schedule();
+      var rootEl = document.getElementById('root');
+      if (rootEl && typeof MutationObserver !== 'undefined') new MutationObserver(schedule).observe(rootEl, { childList: true, subtree: true });
+      window.addEventListener('resize', function () { try { ScrollTrigger2.refresh(); } catch (e) {} });
+    } catch (e) {}
+  })();
+
 })();
 /*! Bundled license information:
 
