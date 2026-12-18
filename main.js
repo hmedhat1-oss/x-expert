@@ -26996,32 +26996,34 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       function cardBatch(host) {
         var sel = '.ph-card, .ph-pc, .ph-mc, .ph-cat';
-        if (!document.querySelector(sel)) return;
-        var prev = window.__tmBatch;
-        if (prev && prev.length) { for (var i = 0; i < prev.length; i++) { try { prev[i].kill(); } catch (e) {} } }
-        window.__tmBatch = ScrollTrigger2.batch(sel, {
-          scroller: host || undefined,
-          start: 'top 88%',
-          once: true,
-          interval: 0.12,
-          batchMax: 8,
-          onEnter: function (batch) {
-            gsap.fromTo(batch, { y: 26, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out', stagger: 0.06, overwrite: true });
-          }
-        });
+        var els = document.querySelectorAll(sel);
+        if (!els.length) return;
+        if (window.__tmIO) { try { window.__tmIO.disconnect(); } catch (e) {} }
+        var io = new IntersectionObserver(function (entries) {
+          var batch = [];
+          for (var k = 0; k < entries.length; k++) if (entries[k].isIntersecting) batch.push(entries[k].target);
+          if (!batch.length) return;
+          for (var b = 0; b < batch.length; b++) io.unobserve(batch[b]);
+          gsap.fromTo(batch, { y: 26, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out', stagger: 0.06, overwrite: true });
+        }, { root: host || null, rootMargin: '0px 0px -10% 0px', threshold: 0.01 });
+        for (var i2 = 0; i2 < els.length; i2++) io.observe(els[i2]);
+        window.__tmIO = io;
       }
       function sectionHeads(host) {
         var heads = document.querySelectorAll('.ph-sec .ph-h2, .ph-lhero h2');
-        for (var i = 0; i < heads.length; i++) {
-          var h = heads[i];
-          if (h.getAttribute('data-tm-head')) continue;
-          h.setAttribute('data-tm-head', '1');
-          gsap.fromTo(h, { y: 18, opacity: 0 }, {
-            y: 0, opacity: 1, duration: 0.6, ease: 'power2.out',
-            scrollTrigger: { scroller: host || undefined, trigger: h, start: 'top 90%', once: true }
-          });
-        }
+        if (!heads.length) return;
+        if (window.__tmHeadIO) { try { window.__tmHeadIO.disconnect(); } catch (e) {} }
+        var io = new IntersectionObserver(function (entries) {
+          var batch = [];
+          for (var k = 0; k < entries.length; k++) if (entries[k].isIntersecting) batch.push(entries[k].target);
+          if (!batch.length) return;
+          for (var b = 0; b < batch.length; b++) io.unobserve(batch[b]);
+          gsap.fromTo(batch, { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', stagger: 0.05, overwrite: true });
+        }, { root: host || null, rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+        for (var i3 = 0; i3 < heads.length; i3++) { if (heads[i3].getAttribute('data-tm-head')) continue; heads[i3].setAttribute('data-tm-head', '1'); io.observe(heads[i3]); }
+        window.__tmHeadIO = io;
       }
       function build() {
         if (reduced()) return;
