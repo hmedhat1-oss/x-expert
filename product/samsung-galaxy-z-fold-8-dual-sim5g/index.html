@@ -33,5 +33,74 @@
 <body>
 <div id="root"></div>
 <script src="/x-expert/main.js?v=20261219g"></script>
+<style>
+.ph-gal-v{position:relative;border-color:var(--mint)}
+.ph-gal-v img{width:100%;height:100%;object-fit:cover}
+.ph-gal-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(16,17,19,.34)}
+.ph-gal-play i{width:24px;height:24px;border-radius:50%;background:#fff;display:block;position:relative}
+.ph-gal-play i::after{content:"";position:absolute;left:9px;top:6px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #2F3FA8}
+.ph-lb{position:fixed;inset:0;z-index:9999;background:rgba(16,17,19,.86);display:flex;align-items:center;justify-content:center;padding:20px}
+.ph-lb-in{position:relative;width:min(92vw,420px,78vh * .5625)}
+.ph-lb-v{width:100%;aspect-ratio:9/16;max-height:84vh;object-fit:contain;display:block;border-radius:16px;background:#000}
+.ph-lb-x{position:absolute;top:-46px;left:0;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#30302E;font-size:22px;line-height:1;cursor:pointer}
+</style>
+<script>
+(function () {
+  var SRC = "/x-expert/assets/xe-zfold8-site.mp4";
+  var POSTER = "/x-expert/assets/xe-zfold8-poster.jpg";
+  var overlay = null;
+  function close() {
+    if (!overlay) return;
+    overlay.parentNode && overlay.parentNode.removeChild(overlay);
+    overlay = null;
+    document.body.style.overflow = "";
+    document.removeEventListener("keydown", onKey);
+  }
+  function onKey(e) { if (e.key === "Escape") close(); }
+  function open() {
+    if (overlay) return;
+    overlay = document.createElement("div");
+    overlay.className = "ph-lb";
+    var box = document.createElement("div");
+    box.className = "ph-lb-in";
+    var x = document.createElement("button");
+    x.type = "button"; x.className = "ph-lb-x"; x.setAttribute("aria-label", "\u0625\u063A\u0644\u0627\u0642"); x.innerHTML = "\u00D7";
+    var v = document.createElement("video");
+    v.className = "ph-lb-v"; v.src = SRC; v.poster = POSTER; v.controls = true; v.autoplay = true; v.playsInline = true;
+    box.appendChild(x); box.appendChild(v); overlay.appendChild(box);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+    x.addEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(overlay);
+    document.body.style.overflow = "hidden";
+    v.play && v.play().catch(function () {});
+  }
+  function ensure() {
+    var gal = document.querySelector(".ph-gal");
+    if (!gal || gal.querySelector(".ph-gal-v")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "ph-gal-i ph-gal-v";
+    b.setAttribute("aria-label", "\u0641\u064A\u062F\u064A\u0648 \u0627\u0644\u0645\u0646\u062A\u062C");
+    b.innerHTML = '<img src="' + POSTER + '" alt="" loading="lazy"><span class="ph-gal-play"><i></i></span>';
+    b.addEventListener("click", function (e) { e.preventDefault(); open(); });
+    gal.appendChild(b);
+  }
+  var queued = false;
+  var mo = new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; ensure(); });
+  });
+  function boot() {
+    ensure();
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(ensure, 400); setTimeout(ensure, 1200);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+
 </body>
 </html>
