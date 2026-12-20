@@ -11987,3 +11987,14 @@ body {
 .ph-pc-img::after{background:none}
 /* product visual: flat panel like the catalog card, no white card edge */
 .ph-pcard.ph-viewer{background:#F3F1EC;border-color:transparent}
+
+/* 2026-12-21 review fixes: buybox rhythm, bundle caption, footer canvas */
+.ph-root p.ph-bb-note{margin-bottom:18px}
+.ph-root p.ph-bb-ship{margin-top:14px}
+.ph-root p.ph-bb-free{margin:6px 4px 0}
+.ph-root p.ph-bb-war{margin-top:10px}
+.ph-root p.ph-warranty{margin-top:16px}
+.ph-root .ph-bun-cta{gap:14px}
+body{background:#fff!important}
+:root{color-scheme:light}
+@media(max-width:560px){.ph-foot-cols{grid-template-columns:1fr 1fr}}
