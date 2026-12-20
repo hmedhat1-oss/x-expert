@@ -11983,3 +11983,5 @@ body {
 .ph-nav-i.xe3d-tab{color:#2F3FA8;font-weight:800}
 /* flat product-image surface for the directional-shadow catalog */
 .ph-pc-img{background:#F3F1EC}
+/* flat image area: drop the diagonal white overlay so card and image surface match */
+.ph-pc-img::after{background:none}
