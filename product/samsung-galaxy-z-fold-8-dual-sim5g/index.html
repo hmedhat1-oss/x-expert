@@ -75,7 +75,15 @@
     document.body.style.overflow = "hidden";
     v.play && v.play().catch(function () {});
   }
+  var OWN = "samsung-galaxy-z-fold-8-dual-sim5g";
+  function onOwnPage() { return location.pathname.indexOf(OWN) > -1; }
   function ensure() {
+    if (!onOwnPage()) {
+      var stray = document.querySelector(".ph-gal-v");
+      if (stray && stray.parentNode) stray.parentNode.removeChild(stray);
+      if (overlay) close();
+      return;
+    }
     var gal = document.querySelector(".ph-gal");
     if (!gal || gal.querySelector(".ph-gal-v")) return;
     var b = document.createElement("button");
