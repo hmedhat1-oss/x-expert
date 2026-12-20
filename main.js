@@ -26052,7 +26052,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             c.ar
           ] }, c.id);
         }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Link, { to: sitePath("/shop"), className: "ph-nav-pill", onClick: () => setOpen(false), children: "\u0643\u0644 \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A" })
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("a", { className: "ph-nav-i xe3d-tab", href: sitePath("/3d/"), children: "موديلات 3D" }), /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Link, { to: sitePath("/shop"), className: "ph-nav-pill", onClick: () => setOpen(false), children: "\u0643\u0644 \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A" })
       ] }) })
     ] });
   }
