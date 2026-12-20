@@ -11979,3 +11979,7 @@ body {
 }
 /* 3D view: model alone on a clean surface, no product photo behind it */
 .ph-3d-wrap{background-image:none!important;background-color:transparent!important}
+/* 3D models tab */
+.ph-nav-i.xe3d-tab{color:#2F3FA8;font-weight:800}
+/* flat product-image surface for the directional-shadow catalog */
+.ph-pc-img{background:#F3F1EC}
