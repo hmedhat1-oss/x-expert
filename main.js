@@ -26089,7 +26089,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] })
       ] }),
       null,
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "ph-foot-bot", children: "X.Expert \xB7 HMElectronics" })
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "ph-foot-bot", children: "X.Expert" })
     ] }) });
   }
   function PhCard({ p }) {
