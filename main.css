@@ -11985,3 +11985,5 @@ body {
 .ph-pc-img{background:#F3F1EC}
 /* flat image area: drop the diagonal white overlay so card and image surface match */
 .ph-pc-img::after{background:none}
+/* product visual: flat panel like the catalog card, no white card edge */
+.ph-pcard.ph-viewer{background:#F3F1EC;border-color:transparent}
