@@ -65,8 +65,15 @@
 <script>
 (function(){
   var t = 'معاينة الصفحة الأولى | X.Expert';
-  function keep(){ if (document.title !== t) document.title = t; }
-  setInterval(keep, 700); setTimeout(keep, 300); setTimeout(keep, 1500);
+  var want = '/x-expert/x5preview.html';
+  function keep(){
+    if (document.title !== t) document.title = t;
+    var p = location.pathname;
+    if (p === '/x-expert/' || p === '/x-expert') {
+      try { history.replaceState(history.state, '', want + location.search + location.hash); } catch (e) {}
+    }
+  }
+  setInterval(keep, 500); setTimeout(keep, 200); setTimeout(keep, 1000); setTimeout(keep, 2500);
 })();
 </script>
 </body>
