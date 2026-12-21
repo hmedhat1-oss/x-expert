@@ -12679,3 +12679,7 @@ body{background:#fff!important}
 /* inactive banner slides never bleed through */
 .x2-slide { visibility: hidden; transition: opacity .55s ease, transform .8s ease, visibility 0s linear .55s; }
 .x2-slide.on { visibility: visible; transition: opacity .55s ease, transform .8s ease, visibility 0s; }
+
+/* offer card price label: readable on the dark bar */
+.ph-pc-price span, .x2-grid .ph-pc-price span { color: #E8E8E6 !important; }
+.ph-pc-price b { color: #fff !important; }
