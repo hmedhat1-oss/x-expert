@@ -12593,9 +12593,9 @@ body{background:#fff!important}
   .x2-hide-s { display: none !important; }
   .x2-head-row { flex-wrap: wrap; min-height: 0; padding: 10px 0; gap: 10px; }
   .x2-burger { display: inline-flex; order: 1; }
-  .x2-brand { order: 2; flex-direction: row; gap: 6px; }
-  .x2-brand img { height: 32px; }
-  .x2-brand-t { font-size: 8.5px; }
+  .x2-brand { order: 2; flex-direction: column; gap: 1px; }
+  .x2-brand img { height: 26px; }
+  .x2-brand-t { font-size: 8px; letter-spacing: .12em; }
   .x2-head-wa { order: 3; margin-inline-start: auto; width: 40px; height: 40px; }
   .x2-search { order: 4; flex: 1 0 100%; }
   .x2-search-f { padding: 4px 10px; }
