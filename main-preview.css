@@ -12673,3 +12673,9 @@ body{background:#fff!important}
 /* bundle grid: one card fills the row, three cards sit side by side */
 .x2-save-g { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 @media (max-width: 760px) { .x2-save-g { grid-template-columns: 1fr; } }
+
+/* keep content visible regardless of the scroll-motion layer */
+.x2-grid > *, .x2-bundle, .x2-cat { opacity: 1 !important; transform: none !important; }
+/* inactive banner slides never bleed through */
+.x2-slide { visibility: hidden; transition: opacity .55s ease, transform .8s ease, visibility 0s linear .55s; }
+.x2-slide.on { visibility: visible; transition: opacity .55s ease, transform .8s ease, visibility 0s; }
