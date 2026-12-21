@@ -12669,3 +12669,7 @@ body{background:#fff!important}
   .x2-bn .x2-slide-c, .x2-bn .x2-slide-c h2, .x2-bn .x2-slide-price { text-align: center; }
   .x2-bn .x2-slide-c h2 { max-width: none; }
 }
+
+/* bundle grid: one card fills the row, three cards sit side by side */
+.x2-save-g { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+@media (max-width: 760px) { .x2-save-g { grid-template-columns: 1fr; } }
